@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 运行产物（含候选人数据，禁止上传）
+output/
+access-probes.json
+access-plan.json
+raw-hire-data.json
+publish-evidence.json

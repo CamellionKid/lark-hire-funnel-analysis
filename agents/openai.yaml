@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书招聘漏斗分析"
+  short_description: "按岗位与周期分析飞书招聘漏斗、流程健康、面试轮次和责任人卡点"
+  default_prompt: "使用 $lark-hire-funnel-analysis 分析指定岗位和周期的招聘漏斗，并检查流程异常。"

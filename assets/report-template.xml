@@ -1,0 +1,69 @@
+<h1>{{TITLE}}</h1>
+<p>分析周期：{{PERIOD}}｜候选范围：{{SCOPE}}｜数据快照：{{SNAPSHOT}}</p>
+<callout emoji="📌">
+  <p><b>口径提醒：</b>“周期动作量”不是同一批候选人队列，不能把相邻动作量相除当作转化率。严格转化只使用同一候选人且有明确结果的记录。</p>
+</callout>
+
+<h2>看板摘要</h2>
+<table>
+  <tr><th>HC</th><th>面试阶段库存</th><th>原始覆盖</th><th>已验证候选人</th><th>已验证覆盖</th><th>一面结果闭环率</th><th>异常数</th></tr>
+  <tr><td>{{KPI_HC}}</td><td>{{KPI_RAW_COVERAGE}}</td><td>{{KPI_RAW_RATIO}}</td><td>{{KPI_VALIDATED}}</td><td>{{KPI_VALIDATED_RATIO}}</td><td>{{KPI_CLOSURE}}</td><td>{{KPI_EXCEPTIONS}}</td></tr>
+</table>
+<p>面试阶段库存仅表示当前阶段；已验证候选人必须有明确面试通过证据，两者不得互相替代。</p>
+
+<h2>1. 周期动作漏斗</h2>
+<whiteboard name="周期动作漏斗"/>
+<table>
+  <tr><th>动作</th><th>数量</th><th>口径</th></tr>
+  {{FUNNEL_ROWS}}
+</table>
+
+<h2>2. 周期与轮次看板</h2>
+<whiteboard name="面试轮次或周期趋势"/>
+<h3>周期分桶明细</h3>
+<table>
+  <tr><th>分桶</th><th>天数</th><th>不完整桶</th><th>新增投递</th><th>完成面试</th><th>Offer</th><th>每7天标准化（双周）</th><th>结果闭环（分子/分母）</th><th>评价超期</th></tr>
+  {{PERIOD_ROWS}}
+</table>
+<h3>面试轮次拆分</h3>
+<table>
+  <tr><th>轮次</th><th>已安排</th><th>已结束</th><th>明确结果</th><th>通过</th><th>闭环率</th><th>通过率</th><th>出席率</th><th>下一轮安排率</th></tr>
+  {{ROUND_ROWS}}
+</table>
+<p>通过率分母仅为“明确通过 + 明确不通过”；待评价、部分评价、结论冲突、爽约、取消和未来面试均不进入通过率分母。</p>
+
+<h2>3. 期末库存</h2>
+<table>
+  <tr><th>当前阶段</th><th>候选人数</th></tr>
+  {{INVENTORY_ROWS}}
+</table>
+
+<h2>4. 流程异常</h2>
+<table>
+  <tr><th>级别</th><th>候选人</th><th>异常</th><th>责任创建人</th><th>时长（小时）</th><th>建议动作</th></tr>
+  {{EXCEPTION_ROWS}}
+</table>
+
+<h2>5. 创建人卡点归因</h2>
+<table>
+  <tr><th>创建人</th><th>候选人数</th><th>超期数</th><th>超期率</th><th>阶段停留中位数（小时）</th><th>样本说明</th></tr>
+  {{ATTRIBUTION_ROWS}}
+</table>
+<p>归因用于定位流程卡点，不等同于人员绩效。样本不足时不做优劣排名。</p>
+<h3>面试官评价卡点</h3>
+<table>
+  <tr><th>面试官</th><th>分配面试</th><th>已提交评价</th><th>超期未评价</th><th>冲突评价</th></tr>
+  {{INTERVIEWER_ROWS}}
+</table>
+<h3>流程责任人待办</h3>
+<table>
+  <tr><th>责任角色</th><th>异常数</th><th>优先动作</th></tr>
+  {{RESPONSIBILITY_ROWS}}
+</table>
+
+<h2>6. 洞见与行动</h2>
+{{INSIGHT_BLOCKS}}
+
+<h2>7. 数据质量与一致性</h2>
+<p>{{DATA_QUALITY}}</p>
+<p>质量门：明确结果 ≤ 已结束面试 ≤ 已安排面试；当前阶段不得被推断为面试通过；图表和表格必须使用同一份 analysis.json。</p>
